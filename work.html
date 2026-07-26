@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Work</title>
+
+<!-- Google Fonts (Yaha Lagao) -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- GSAP (agar use ho raha ho) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+/* Typography System */
+
+body{
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+h1,h2,h3,h4,h5,h6{
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.5px;
+}
+
+body{
+  background:#f3f4f6;
+  color:#111;
+  overflow-x:hidden;
+}
+
+/* Desktop Sidebar */
+.sidebar{
+  background:white;
+  border-right:1px solid #e5e5e5;
+}
+
+/* Cursor */
+.cursor{
+  width:16px;
+  height:16px;
+  border:2px solid #f97316;
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:9999;
+}
+
+/* Hover Zoom */
+.project-card img{
+  transition:transform .6s ease;
+}
+.project-card:hover img{
+  transform:scale(1.05);
+}
+
+.active-link{
+  color:#f97316;
+  font-weight:600;
+}
+
+.slider-btn{
+  background:white;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.icon-width {
+	width: 24px;
+	height: 24px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor hidden md:block"></div>
+
+<!-- ================= MOBILE TOP SLIDER ================= -->
+<div class="md:hidden fixed top-0 left-0 w-full bg-white shadow z-50">
+
+  <div class="relative flex items-center py-3">
+
+    <!-- Left Arrow -->
+    <button id="scrollLeft"
+    class="slider-btn absolute left-2 z-10 p-2 rounded-full">
+    ◀
+    </button>
+
+    <!-- Scroll Container -->
+    <div id="mobileSlider"
+    class="flex overflow-x-auto scroll-smooth space-x-8 px-12 text-sm font-medium w-full">
+
+      <button onclick="showSection('website',this)"
+      class="whitespace-nowrap active-link">
+      Website Work
+      </button>
+
+      <button onclick="showSection('figma',this)"
+      class="whitespace-nowrap">
+      Figma Work
+      </button>
+
+      <button onclick="showSection('canva',this)"
+      class="whitespace-nowrap">
+      Canva Work
+      </button>
+
+    </div>
+
+    <!-- Right Arrow -->
+    <button id="scrollRight"
+    class="slider-btn absolute right-2 z-10 p-2 rounded-full">
+    ▶
+    </button>
+
+  </div>
+</div>
+
+
+<div class="flex min-h-screen">
+
+<!-- ================= DESKTOP SIDEBAR ================= -->
+<aside class="sidebar hidden md:flex w-80 p-10 fixed h-full flex-col justify-between">
+
+<div>
+<img src="https://randomuser.me/api/portraits/men/32.jpg"
+class="w-24 h-24 rounded-full mb-6 object-cover">
+
+<p class="text-gray-600 mb-8">
+Creative Web Designer & Developer from India.
+</p>
+
+<div class="space-y-4 text-lg">
+<button onclick="showSection('website',this)"
+class="block active-link">Website Work +</button>
+
+<button onclick="showSection('figma',this)"
+class="block">Figma Work +</button>
+
+<button onclick="showSection('canva',this)"
+class="block">Canva Work +</button>
+</div>
+</div>
+
+<!-- Desktop Bottom Icons -->
+<!-- Center Icons -->
+ <div class="flex items-center space-x-6 absolute bottom-0 text-xl">
+
+  <!-- Call -->
+  <a href="tel:+919999999999" 
+     class="hover:scale-110 transition duration-300">
+    <img src="call.svg" class="icon-width">
+  </a>
+
+  <!-- Email -->
+  <a href="mailto:your@email.com" 
+     class="hover:scale-110 transition duration-300">
+    <img src="email-fill.svg" class="icon-width">
+  </a>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/919999999999" 
+     target="_blank"
+     class="hover:scale-110 transition duration-300">
+    <img src="wa-fill.svg" class="icon-width">
+  </a>
+
+</div>
+
+</aside>
+
+<!-- ================= MAIN CONTENT ================= -->
+<main class="w-full md:ml-80 p-6 pt-24 md:pt-10">
+<section id="website" class="work-section">
+<div class="grid sm:grid-cols-3 gap-6">
+
+<!-- CARD -->
+<div class="relative group overflow-hidden shadow cursor-pointer">
+
+  <img src="https://picsum.photos/600/700?random=1"
+       class="w-full h-full object-cover transition duration-700 group-hover:scale-110 group-hover:blur-sm">
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black/40 opacity-0 
+              group-hover:opacity-100 
+              transition duration-500"></div>
+
+  <!-- Content -->
+  <div class="absolute inset-0 flex flex-col justify-center items-center text-center 
+              opacity-0 translate-y-10 
+              group-hover:opacity-100 group-hover:translate-y-0
+              transition duration-500">
+
+      <h3 class="text-white text-xl font-semibold mb-2">
+        Ecommerce Website
+      </h3>
+
+      <p class="text-gray-200 text-sm px-6">
+        Modern responsive ecommerce website with payment integration.
+      </p>
+
+  </div>
+
+</div>
+
+<!-- Duplicate for others -->
+
+<div class="relative group overflow-hidden shadow cursor-pointer">
+  <img src="https://picsum.photos/600/700?random=2"
+       class="w-full h-full object-cover transition duration-700 group-hover:scale-110 group-hover:blur-sm">
+
+  <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+
+  <div class="absolute inset-0 flex flex-col justify-center items-center text-center 
+              opacity-0 translate-y-10 
+              group-hover:opacity-100 group-hover:translate-y-0
+              transition duration-500">
+
+      <h3 class="text-white text-xl font-semibold mb-2">
+        Business Landing Page
+      </h3>
+
+      <p class="text-gray-200 text-sm px-6">
+        Clean corporate website built with performance optimization.
+      </p>
+
+  </div>
+</div>
+
+<div class="relative group overflow-hidden shadow cursor-pointer">
+  <img src="https://picsum.photos/600/700?random=3"
+       class="w-full h-full object-cover transition duration-700 group-hover:scale-110 group-hover:blur-sm">
+
+  <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+
+  <div class="absolute inset-0 flex flex-col justify-center items-center text-center 
+              opacity-0 translate-y-10 
+              group-hover:opacity-100 group-hover:translate-y-0
+              transition duration-500">
+
+      <h3 class="text-white text-xl font-semibold mb-2">
+        Portfolio Design
+      </h3>
+
+      <p class="text-gray-200 text-sm px-6">
+        Personal branding portfolio with smooth animations.
+      </p>
+
+  </div>
+</div>
+
+<div class="relative group overflow-hidden shadow cursor-pointer">
+  <img src="https://picsum.photos/600/700?random=4"
+       class="w-full h-full object-cover transition duration-700 group-hover:scale-110 group-hover:blur-sm">
+
+  <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+
+  <div class="absolute inset-0 flex flex-col justify-center items-center text-center 
+              opacity-0 translate-y-10 
+              group-hover:opacity-100 group-hover:translate-y-0
+              transition duration-500">
+
+      <h3 class="text-white text-xl font-semibold mb-2">
+        SaaS Dashboard
+      </h3>
+
+      <p class="text-gray-200 text-sm px-6">
+        UI/UX dashboard system designed in Figma & developed in Tailwind.
+      </p>
+
+  </div>
+</div>
+
+</div>
+</section>
+
+<section id="figma" class="work-section hidden">
+<div class="grid sm:grid-cols-3 gap-6">
+<img src="https://picsum.photos/600/700?random=5" class="project-card shadow">
+<img src="https://picsum.photos/600/700?random=6" class="project-card shadow">
+</div>
+</section>
+
+<section id="canva" class="work-section hidden">
+<div class="grid sm:grid-cols-3 gap-6">
+<img src="https://picsum.photos/600/700?random=7" class="project-card shadow">
+<img src="https://picsum.photos/600/700?random=8" class="project-card shadow">
+</div>
+</section>
+
+</main>
+</div>
+
+<!-- ================= FLOATING ICONS (MOBILE ONLY) ================= -->
+<div class="md:hidden fixed bottom-6 right-6 flex flex-col space-y-4 text-xl z-50">
+<a href="#" class="bg-green-500 text-white p-3 rounded-full shadow-lg">📱</a>
+<a href="#" class="bg-blue-500 text-white p-3 rounded-full shadow-lg">📞</a>
+<a href="#" class="bg-red-500 text-white p-3 rounded-full shadow-lg">✉️</a>
+</div>
+
+<script>
+
+/* Section Switch */
+function showSection(id,btn){
+document.querySelectorAll(".work-section")
+.forEach(sec=>sec.classList.add("hidden"));
+
+document.querySelectorAll("button")
+.forEach(b=>b.classList.remove("active-link"));
+
+document.getElementById(id).classList.remove("hidden");
+btn.classList.add("active-link");
+
+gsap.from("#"+id+" img",{
+opacity:0,
+y:40,
+duration:.8,
+stagger:.2
+});
+}
+
+/* Desktop Cursor */
+if(window.innerWidth >= 768){
+const cursor=document.querySelector(".cursor");
+document.addEventListener("mousemove",e=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+}
+
+/* Mobile Slider Scroll */
+const slider=document.getElementById("mobileSlider");
+document.getElementById("scrollLeft").onclick=()=>{
+slider.scrollBy({left:-150,behavior:'smooth'});
+};
+document.getElementById("scrollRight").onclick=()=>{
+slider.scrollBy({left:150,behavior:'smooth'});
+};
+
+</script>
+
+</body>
+</html>

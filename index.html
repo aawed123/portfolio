@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name | Portfolio</title>
+
+<!-- Google Fonts (Yaha Lagao) -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- GSAP (agar use ho raha ho) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+/* Typography System */
+
+body{
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+h1,h2,h3,h4,h5,h6{
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.5px;
+}
+
+/* Loader */
+#loader{
+position:fixed;
+inset:0;
+background:white;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+/* Animated Cursor */
+.cursor{
+width:16px;
+height:16px;
+border:2px solid #f97316;
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:9999;
+}
+
+/* Floating animation */
+@keyframes float{
+50%{transform:translateY(-20px);}
+}
+.floating{
+animation:float 6s ease-in-out infinite;
+}
+
+.magnetic{display:inline-block;}
+
+.icon-width {
+	width: 24px;
+	height: 24px;
+}
+
+</style>
+</head>
+
+<body class="bg-white-100 text-gray-800 overflow-hidden">
+
+<div id="loader">
+<h1 class="text-xl tracking-widest">Loading...</h1>
+</div>
+
+<div class="cursor"></div>
+
+<!-- Background Shapes -->
+<div class="absolute top-20 left-10 w-32 h-32 bg-orange-200 rounded-3xl floating opacity-40"></div>
+<div class="absolute bottom-20 right-20 w-40 h-40 bg-orange-300 rounded-3xl floating opacity-30"></div>
+<div class="absolute top-1/2 right-1/4 w-20 h-20 bg-orange-200 rounded-2xl floating opacity-30"></div>
+
+<section class="h-screen flex flex-col justify-center items-center text-center px-4">
+
+<h1 class="text-6xl md:text-8xl font-serif">
+Hi ! I'm <span class="text-orange-500">YourName.</span>
+</h1>
+
+<p class="mt-6 text-lg md:text-xl text-gray-600">
+I'm a Freelance Web Designer & Developer based in India.
+</p>
+
+<div class="mt-10 flex flex-wrap justify-center gap-8 text-lg">
+<a href="work.html#website" class="magnetic hover:text-orange-500 transition">Website Work</a>
+<a href="work.html#figma" class="magnetic hover:text-orange-500 transition">Figma Work</a>
+<a href="work.html#canva" class="magnetic hover:text-orange-500 transition">Canva Work</a>
+</div>
+
+</section>
+<!-- Bottom Bar -->
+<div class="absolute bottom-6 left-0 w-full flex items-center justify-between px-8 text-sm">
+
+  <!-- Left -->
+    <div class="text-left space-y-1 hidden md:block">
+      <p class="text-sm font-semibold">Let’s Work Together</p>
+      <p class="text-black font-medium">hello@yourdomain.com</p>
+      <p class="text-gray-600">+91 XXXXX XXXXX</p>
+    </div>
+
+  <!-- Center Icons -->
+ <div class="flex items-center space-x-6 absolute left-1/2 -translate-x-1/2 text-xl">
+
+  <!-- Call -->
+  <a href="tel:+919999999999" 
+     class="hover:scale-110 transition duration-300">
+    <img src="call.svg" class="icon-width">
+  </a>
+
+  <!-- Email -->
+  <a href="mailto:your@email.com" 
+     class="hover:scale-110 transition duration-300">
+    <img src="email-fill.svg" class="icon-width">
+  </a>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/919999999999" 
+     target="_blank"
+     class="hover:scale-110 transition duration-300">
+    <img src="wa-fill.svg" class="icon-width">
+  </a>
+
+</div>
+
+  <!-- Right -->
+  <div class="hidden md:flex flex-col space-y-1 mt-6 md:mt-0 text-sm items-end text-right">
+	  <a href="#" class="hover:scale-110 transition duration-300">LinkedIn</a>
+	  <a href="#" class="hover:scale-110 transition duration-300">Contact</a>
+	  <a href="#" class="hover:scale-110 transition duration-300">About</a>
+	</div>
+
+</div>
+<script>
+// Loader
+window.addEventListener("load",()=>{
+gsap.to("#loader",{opacity:0,duration:1,onComplete:()=>{
+document.getElementById("loader").style.display="none";
+}});
+});
+
+// Cursor
+const cursor=document.querySelector(".cursor");
+document.addEventListener("mousemove",e=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+// Magnetic hover
+document.querySelectorAll(".magnetic").forEach(el=>{
+el.addEventListener("mousemove",e=>{
+const rect=el.getBoundingClientRect();
+const x=e.clientX-rect.left-rect.width/2;
+const y=e.clientY-rect.top-rect.height/2;
+gsap.to(el,{x:x*0.2,y:y*0.2});
+});
+el.addEventListener("mouseleave",()=>{
+gsap.to(el,{x:0,y:0});
+});
+});
+</script>
+
+</body>
+</html>
